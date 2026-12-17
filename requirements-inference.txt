@@ -1,0 +1,6 @@
+# Install compatible versions required by your selected base model and GPU.
+torch
+transformers
+accelerate
+peft
+safetensors

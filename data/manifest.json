@@ -1,0 +1,19 @@
+{
+  "synthetic_only": true,
+  "seed": 20261217,
+  "class_names": [
+    "include_not_found",
+    "insufficient_log",
+    "missing_module",
+    "multiple_drivers",
+    "package_not_found",
+    "parameter_width",
+    "syntax_error",
+    "unsupported_construct",
+    "width_mismatch"
+  ],
+  "train_rows": 1620,
+  "holdout_rows": 270,
+  "generation_note": "Template-generated synthetic logs; do not treat as real-world compiler logs or SOTA benchmark.",
+  "split_note": "Held-out test uses different diagnostic surface templates; neither file has been processed by Adaption."
+}

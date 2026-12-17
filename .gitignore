@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+checkpoint/
+best-checkpoint.tgz
+**/base_predictions.jsonl
+**/adapted_predictions.jsonl
+**/base_metrics.json
+**/adapted_metrics.json
+**/base_errors.csv
+**/adapted_errors.csv
+.DS_Store

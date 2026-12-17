@@ -1,0 +1,7 @@
+Invent high-quality instruction/completion training examples for an evidence-based SystemVerilog compiler-log triage model.
+
+For each synthetic example, provide a realistic but fictional SystemVerilog build log with noisy warnings, file names, line numbers, and one clearly identified first actionable diagnostic. Target classes: missing_module, syntax_error, include_not_found, package_not_found, parameter_width, multiple_drivers, width_mismatch, unsupported_construct, insufficient_log. Include tricky contrastive cases: tool support limitations versus invalid RTL; warning followed by fatal error; log truncation; similarly named symbols; package compilation order; parameter-derived width; diagnostic line after irrelevant warnings. Provide an exact JSON completion with blocker_class, evidence quoted verbatim from the log, root_cause, next_action_code, next_safe_step, needs_more_context. All paths and names must be fictional. Avoid any real proprietary RTL, confidential logs, or personally identifying information.
+
+Make the examples diverse in word choice, tools, paths, and log formatting, while keeping labels consistent and technically defensible. Never fabricate a successful fix or execution result. Do not copy any protected evaluation examples into training.
+
+This prompt is for training data invention only. The independent test set must never be supplied to Invent, Expand, Forge, or AutoScientist.
