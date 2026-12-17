@@ -216,3 +216,9 @@ python scripts/compare_results.py \
 ```
 
 This refuses to report a comparison when either prediction file is incomplete. Add the actual run settings and model IDs above the comparison before publishing it.
+
+## Additional real-world error-report smoke tests
+
+See `data/real_issue_logs.jsonl` and `docs/REAL_ISSUE_LOGS.md` for five short error excerpts documented in public Verilator and Icarus Verilog GitHub issues. Each row links to its original source and has a provisional diagnosis annotation. These are **reported real tool outputs**, not locally reproduced compiler invocations; the annotations have not been independently adjudicated. **No model predictions or accuracy scores were generated for this set yet.**
+
+After verifying a compatible base checkpoint and successfully loading the exported adapter, run both untuned and adapter models with `scripts/predict_hf.py --test data/real_issue_logs.jsonl`, then score via `scripts/evaluate.py`. The same procedure applies to the 270 synthetic held-out examples. A machine with a supported GPU is recommended.
