@@ -1,19 +1,25 @@
-# HackCulture submission - ready to paste and verify
+# HackCulture submission - current verified project information
 
-Theme: Build, Customize & Release Your Model
+**Theme / Problem Statement:** Build, Customize & Release Your Model
 
-Problem Statement: Build, Customize & Release Your Model
+**Project Title:** RTL-Triage AI — Evidence-Grounded SystemVerilog Error Diagnosis
 
-Project Title: RTL-Triage AI - Evidence-Grounded Root-Cause Diagnosis for SystemVerilog Build Failures
+**Briefly describe your idea:**
 
-Briefly describe your idea:
-RTL-Triage AI is a domain-specialized AI model that diagnoses Verilog/SystemVerilog compilation and elaboration failures. It learns to identify the first actionable blocker in noisy compiler logs, classify the likely cause, quote exact supporting log evidence, and recommend the smallest safe next debugging action instead of inventing patches. I created 1,620 synthetic instruction examples across nine blocker categories, then processed and expanded the training data to 1,728 rows using Adaption Adaptive Data. I fine-tuned Qwen3.5 4B using AutoScientist supervised LoRA training (3 epochs, rank 32, alpha 64). The run completed successfully and Adaption reported a 52.5% internal gain; this is not claimed as independently verified accuracy. I released the LoRA adapter weights and model documentation publicly, and built a reproducible synthetic held-out evaluation framework (270 cases) for independent base-versus-fine-tuned comparisons. Limitations include synthetic-only training data and pending compatibility/real-compiler evaluation. The goal is an openly available, evidence-grounded hardware-build triage model with measurable and reproducible diagnostic behavior.
+RTL-Triage AI is a domain-specialized Qwen3.5 4B model fine-tuned with LoRA using Adaption AutoScientist to triage Verilog/SystemVerilog compilation errors. It identifies the first actionable blocker, quotes exact supporting log evidence, classifies the likely root cause, and recommends a cautious next debugging action instead of inventing patches. I generated 1,620 synthetic instruction examples across nine error categories and processed/expanded these to 1,728 training rows with Adaption Adaptive Data. Training completed successfully (LoRA rank 32, alpha 64, three epochs). A public Kaggle GPU notebook compares the untuned base model and released LoRA adapter on a 14-case exploratory smoke test: joint correctness rose from 0% to 77.78% on nine synthetic held-out examples (7/9) and from 0% to 60% on five publicly reported compiler-error excerpts (3/5). These small-sample results measure exact structured-output compliance and provisional diagnosis labels, not broad real-world accuracy; the full 270-case benchmark remains pending. Open adapter weights, reproducible data, evaluation scripts, and the Kaggle benchmark are publicly linked.
 
-Project GitHub repository: [ADD VERIFIED URL]
-LinkedIn post link (required): [ADD PUBLISHED POST URL]
-X post link: [OPTIONAL]
-Kaggle link (required): [ADD VERIFIED PUBLIC MODEL URL; CHECK ADAPTER FILES]
-Hugging Face link: https://huggingface.co/sinchanar673/RTL-Triage-AI-Qwen3.5-4B
-Additional URL: [OPTIONAL]
+**Project GitHub repository:** https://github.com/sinchana673/RTL-Triage-AI
 
-Before pressing Save: make sure every required link opens in a signed-out browser. User-provided rules say submitted solutions cannot be changed.
+**LinkedIn post link (required):** [PASTE ACTUAL PUBLISHED POST URL]
+
+**X post link:** [OPTIONAL]
+
+**Kaggle model link (required):** https://www.kaggle.com/models/sinchana56743/adaption_trai-cdc77bff-0cf8-4c26-80d5-db9abdba84f0
+
+**Hugging Face model link:** https://huggingface.co/sinchanar673/RTL-Triage-AI-Qwen3.5-4B
+
+**Additional URL:** https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark
+
+**Deadline:** Participant's HackCulture screenshot showed December 19, 2026, 11:59 PM (timezone unspecified). Verify in your account.
+
+**Before submitting:** Check links from a signed-out browser, check saved notebook output files and raw predictions, and confirm the final form's edit rules.

@@ -1,15 +1,33 @@
 # RTL-Triage AI — Evidence-Grounded SystemVerilog Build Failure Diagnosis
 
-> **Training completed on Adaption; independent benchmark pending.** This repository contains the reproducible synthetic dataset, evaluation harness, training recipe context, and publication documentation. The fine-tuned Qwen3.5 4B **LoRA adapter** was exported separately to Hugging Face. AutoScientist reported a **52.5% gain**, but its metric definition and any claim of accuracy improvement have **not** been independently verified. Do not claim state-of-the-art results without a real baseline comparison.
+> **Status: Open-weight model released and first base-vs-LoRA smoke test measured.** RTL-Triage AI fine-tunes **Qwen3.5-4B** to diagnose Verilog/SystemVerilog compiler errors with exact evidence and a safe next action. Training succeeded on Adaption; the participant's [public Kaggle benchmark notebook](https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark) reports improved exact structured-diagnosis scores on **9 synthetic and 5 publicly reported real-log cases**. These are small exploratory comparisons, **not** validated general-world accuracy. Adaption separately reported a **52.5% platform gain**, whose definition remains unverified.
 
 
 ## Released model
 
 - **Hugging Face:** https://huggingface.co/sinchanar673/RTL-Triage-AI-Qwen3.5-4B (adapter weights and model card uploaded).
 - **Adaption:** AutoScientist training model `adaption_qwen3_5_4b_train_csv_e0f1b223`, status Success.
-- **Kaggle:** Adaption UI shows an exported model; record the verified public link after checking that the model variation has downloadable adapter files.
+- **Kaggle model:** https://www.kaggle.com/models/sinchana56743/adaption_trai-cdc77bff-0cf8-4c26-80d5-db9abdba84f0 (the adapter files were located and loaded in the user's Kaggle GPU notebook).
+- **Live demo + measured benchmark:** https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark
 - **Model type:** PEFT LoRA adapter; **not** a standalone 4B model.
 - **Reported internal gain:** 52.5% in Adaption; precise evaluation definition not yet confirmed.
+
+## Judge-ready results: base model vs. RTL-Triage AI
+
+The participant's Kaggle GPU notebook generated **28 prediction records** (14 compiler-log examples × two model settings), using the same Qwen3.5-4B model with the LoRA adapter disabled/enabled, identical prompts, and deterministic decoding. The scores below are transcribed from its reported output. [See full protocol, metrics, and caveats](docs/BENCHMARK_RESULTS.md).
+
+| Smoke-test metric | Untuned Qwen3.5-4B | Fine-tuned RTL-Triage AI | Improvement |
+|---|---:|---:|---:|
+| Synthetic examples (n=9): blocker class accuracy | 0.00% | **88.89%** | +88.89 pp |
+| Synthetic examples (n=9): exact evidence copied | 77.78% | **88.89%** | +11.11 pp |
+| Synthetic examples (n=9): joint correctness | 0.00% | **77.78%** | +77.78 pp (7/9) |
+| Publicly reported compiler logs (n=5): blocker class accuracy | 0.00% | **60.00%** | +60.00 pp |
+| Publicly reported compiler logs (n=5): exact evidence copied | 60.00% | **100.00%** | +40.00 pp |
+| Publicly reported compiler logs (n=5): joint correctness | 0.00% | **60.00%** | +60.00 pp (3/5) |
+
+**Watch the real model outputs:** [Kaggle live demo / benchmark notebook](https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark). **Download the scores:** [JSON](results/smoke_test_2026-12-18.json). The README's input/output example below is **a reference label**, not a model-generated sample.
+
+**Scope warning:** This is a **14-case exploratory smoke test**, not the full 270-example benchmark. The 5 real-world error excerpts come from public compiler issue reports, but their labels are provisional and the original compilers were not run locally. The untuned base model's 0% may partly reflect failure to match the strict output schema. No state-of-the-art or broad generalization claim is made.
 
 ## Why this matters
 
@@ -55,6 +73,9 @@ Desired response (reference label, **not a real model prediction**):
 | `data/train.csv` | **1,620 synthetic** supervised fine-tuning examples with `prompt` and `completion` columns |
 | `data/test.jsonl` | **270 synthetic** held-out cases from different message templates, never upload for training |
 | `data/manifest.json` | Dataset construction metadata and limitations |
+| `data/real_issue_logs.jsonl` | Five publicly reported real compiler-error excerpts with issue links and provisional labels |
+| `results/smoke_test_2026-12-18.json` | Machine-readable reported base-vs-fine-tuned 14-case scores |
+| `docs/BENCHMARK_RESULTS.md` | Benchmark protocol, results, caveats, and link to real model outputs |
 | `scripts/generate_data.py` | Regenerate everything deterministically (standard Python only) |
 | `scripts/evaluate.py` | Category, action, evidence-copy, abstention, schema, joint success metrics |
 | `scripts/predict_hf.py` | Optional same-protocol inference on base model and LoRA adapter; GPU recommended |
@@ -145,9 +166,9 @@ python scripts/evaluate.py --test data/test.jsonl \
   --report data/adapted_metrics.json --errors data/adapted_errors.csv
 ```
 
-The actual archive is a **LoRA adapter**. Its exported `adapter_config.json` names `togethercomputer/Qwen3.5-4B`; public base-checkpoint accessibility and compatibility with `Qwen/Qwen3.5-4B` have not been validated. Treat the commands above as a **starting point only**, and verify successful loading and the exact base-model revision before reporting benchmark numbers. If the model requires a special architecture loader, use its official instructions.
+The actual weights are a **LoRA adapter**. The locally extracted Hugging Face archive's `adapter_config.json` names `togethercomputer/Qwen3.5-4B`, but the **Kaggle-attached adapter** named `Qwen/Qwen3.5-4B` and loaded successfully with `Qwen3_5ForConditionalGeneration` in the GPU notebook. The original commands above are illustrative and may require this model-specific architecture loader and verified library versions. Do not assume the two adapter exports are identical until comparing their configurations and hashes. See the working [Kaggle notebook](https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark).
 
-**Primary metric**: joint correctness (`class`, `next_action_code`, exact in-log evidence, abstention flag, complete schema). Also report class macro-F1 and action accuracy. Report *absolute percentage-point changes*, not just percentages. These scripts don't have any prefilled test predictions or results; do not claim improvements before running both models. Scores can be low even if the training-run AutoScientist win rate is high.
+**Primary metric**: joint correctness (`class`, `next_action_code`, exact in-log evidence, abstention flag, complete schema). Also report class macro-F1 and action accuracy. Report *absolute percentage-point changes*, not just percentages. The project's 14-case smoke-test results are documented separately; these scripts do not bundle the user's complete saved notebook predictions. Do not claim full 270-case results until those models have been run on all 270 examples. Scores can be low even if the training-run AutoScientist win rate is high.
 
 ## Step 5 — publish open weights and evidence
 
@@ -155,20 +176,15 @@ The actual archive is a **LoRA adapter**. Its exported `adapter_config.json` nam
 2. On Kaggle, create a **Model** entry, publish the **same actual weight files** (or a clearly documented compatible model variation), and add reproducible evaluation links. A Kaggle dataset alone is not a substitute if the challenge expects a model release. See https://www.kaggle.com/docs/models.
 3. Publish this code to GitHub; include anonymized training run metadata, metrics JSON, error analysis, source/license disclosures, demo examples and limitations.
 4. Publish a LinkedIn post using `docs/LINKEDIN_DRAFT.md`, replacing only brackets backed by real links and measured results.
-5. Submit **all mandatory links** on HackCulture by Dec 17, 2026; verify the submission confirmation. The user's provided rules say solutions cannot be modified after submission.
+5. Submit **all mandatory links** on HackCulture by the currently displayed **December 19, 2026, 11:59 PM** deadline (verify the event timezone on the dashboard). Check the submission confirmation; the user's provided rules say entries cannot be modified after submission.
 
 **Do not publish:** proprietary RTL, internal chip designs, private engineering logs, private API keys, or model weights trained on data you do not have rights to release.
 
-## Adaption run metadata and independent results
+## Evaluation status and next milestone
 
-| Measured on | Base model | Fine-tuned model | Delta |
-|---|---:|---:|---:|
-| Synthetic-template held-out (n=270): blocker accuracy | TBD | TBD | TBD |
-| Synthetic-template held-out (n=270): action accuracy | TBD | TBD | TBD |
-| Synthetic-template held-out (n=270): joint correctness | TBD | TBD | TBD |
-| Independent real compiler logs (n=TBD): joint correctness | TBD | TBD | TBD |
+The user has completed a **small base-vs-LoRA comparison**: 9/270 synthetic held-out cases (one per class) and 5 publicly reported real compiler-error excerpts. Measured results and limitations appear above and in [docs/BENCHMARK_RESULTS.md](docs/BENCHMARK_RESULTS.md). Exact model-generated outputs are in the [Kaggle benchmark notebook](https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark), not copied into this README as invented examples.
 
-**Training succeeded on Adaption; independent baseline results remain pending. No state-of-the-art claim is made.** A credible claim needs comparisons against relevant competitors on a valid, independent evaluation protocol.
+**Not yet completed:** full 270-case benchmark, independently adjudicated real compiler-log evaluation, robust uncertainty analysis, and comparison with a format-constrained base model or deterministic parser. Small-sample improvements are promising but do not establish state-of-the-art performance.
 
 ## Technical caveats
 
@@ -219,6 +235,6 @@ This refuses to report a comparison when either prediction file is incomplete. A
 
 ## Additional real-world error-report smoke tests
 
-See `data/real_issue_logs.jsonl` and `docs/REAL_ISSUE_LOGS.md` for five short error excerpts documented in public Verilator and Icarus Verilog GitHub issues. Each row links to its original source and has a provisional diagnosis annotation. These are **reported real tool outputs**, not locally reproduced compiler invocations; the annotations have not been independently adjudicated. **No model predictions or accuracy scores were generated for this set yet.**
+See `data/real_issue_logs.jsonl` and `docs/REAL_ISSUE_LOGS.md` for five short error excerpts documented in public Verilator and Icarus Verilog GitHub issues. Each row links to its original source and has a provisional diagnosis annotation. These are **reported real tool outputs**, not locally reproduced compiler invocations; the annotations have not been independently adjudicated. The [Kaggle notebook](https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark) has since produced base and fine-tuned predictions for all five reported issues, with results detailed in [docs/BENCHMARK_RESULTS.md](docs/BENCHMARK_RESULTS.md).
 
 After verifying a compatible base checkpoint and successfully loading the exported adapter, run both untuned and adapter models with `scripts/predict_hf.py --test data/real_issue_logs.jsonl`, then score via `scripts/evaluate.py`. The same procedure applies to the 270 synthetic held-out examples. A machine with a supported GPU is recommended.

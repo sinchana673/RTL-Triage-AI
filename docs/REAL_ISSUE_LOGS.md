@@ -6,12 +6,12 @@ This dataset contains **five short, publicly reported diagnostic excerpts**, dra
 
 ## Testing procedure
 
-1. Check the released LoRA adapter can load with the exact base checkpoint and compatible software. The exported adapter points to `togethercomputer/Qwen3.5-4B`; the README's `Qwen/Qwen3.5-4B` command is a **hypothesis**, not an established compatible equivalent.
+1. Check the released LoRA adapter can load with the exact base checkpoint and compatible software. The local Hugging Face adapter export refers to `togethercomputer/Qwen3.5-4B`, while the Kaggle-attached LoRA adapter specifies `Qwen/Qwen3.5-4B` and has been loaded successfully in the public benchmark notebook. Use the exact Kaggle-tested adapter and base checkpoint; the separate Hugging Face export has not been verified as equivalent.
 2. Run `scripts/predict_hf.py` on `data/real_issue_logs.jsonl` first without, then with the adapter; use the same model revision, tokenizer, generation settings and prompts.
 3. Run `scripts/evaluate.py --test data/real_issue_logs.jsonl --predictions <predictions.jsonl>` separately for base and fine-tune. Evaluate failures manually and publish full predictions and scores.
 4. This tiny five-case sample is a **smoke test**, not a statistically meaningful performance claim. For credible real-world generalization, build a larger diverse test set and compare with a rules-based baseline.
 
-**Status on December 17, 2026:** sourced dataset prepared; no model-produced predictions or measured improvement are included. Do not present the reference outputs as predictions.
+**Status on December 18, 2026:** the participant ran this sourced set with both the base model and LoRA adapter in Kaggle. The notebook reported 60% joint correctness for LoRA (3/5) versus 0% for the base (0/5), on provisional annotations using a strict JSON rubric. See [benchmark results](BENCHMARK_RESULTS.md) and the [actual Kaggle notebook](https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark). Do not present reference annotations as model predictions.
 
 ## Sources
 - R0001 Verilator: https://github.com/verilator/verilator/issues/2867

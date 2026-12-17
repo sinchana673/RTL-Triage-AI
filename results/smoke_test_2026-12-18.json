@@ -1,0 +1,55 @@
+{
+  "project": "RTL-Triage AI",
+  "date": "2026-12-18",
+  "source": "Participant's saved Kaggle Notebook outputs as supplied in conversation; raw per-case outputs reside in notebook output files, not in this JSON.",
+  "notebook_url": "https://www.kaggle.com/code/sinchana56743/rtl-triage-ai-live-demo-benchmark",
+  "protocol": {
+    "base_model": "Qwen/Qwen3.5-4B",
+    "adapter": "https://www.kaggle.com/models/sinchana56743/adaption_trai-cdc77bff-0cf8-4c26-80d5-db9abdba84f0",
+    "untuned_baseline": "same loaded PeftModel with disable_adapter()",
+    "generation": "do_sample=False; max_new_tokens=220",
+    "synthetic_sample": "one case per each of 9 categories from data/test.jsonl (9/270 tested)",
+    "real_sample": "five publicly reported compiler issues in data/real_issue_logs.jsonl; provisional annotation",
+    "joint_correct": "schema complete + expected blocker class + expected next_action_code + exact evidence copied from prompt + correct needs_more_context"
+  },
+  "synthetic": {
+    "base": {
+      "cases": 9,
+      "class_accuracy_pct": 0,
+      "action_accuracy_pct": 0,
+      "evidence_copy_pct": 77.78,
+      "joint_correct_pct": 0
+    },
+    "fine_tuned": {
+      "cases": 9,
+      "class_accuracy_pct": 88.89,
+      "action_accuracy_pct": 88.89,
+      "evidence_copy_pct": 88.89,
+      "joint_correct_pct": 77.78
+    }
+  },
+  "real_reported": {
+    "base": {
+      "cases": 5,
+      "class_accuracy_pct": 0,
+      "action_accuracy_pct": 0,
+      "evidence_copy_pct": 60,
+      "joint_correct_pct": 0
+    },
+    "fine_tuned": {
+      "cases": 5,
+      "class_accuracy_pct": 60,
+      "action_accuracy_pct": 60,
+      "evidence_copy_pct": 100,
+      "joint_correct_pct": 60
+    }
+  },
+  "limitations": [
+    "14-case exploratory smoke test, not the full 270-case evaluation",
+    "Real-case labels provisional; logs reported publicly, not reproduced locally",
+    "Baseline zeros might reflect schema/format mismatch, not general inability to diagnose",
+    "One synthetic test per class, same generator family as synthetic training",
+    "Notebook/raw predictions were not independently inspected by this assistant",
+    "Adaption platform gain of 52.5% is a separate, undefined internal metric"
+  ]
+}
